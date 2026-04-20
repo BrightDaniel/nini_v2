@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Olawale Niniola — Enterprise Systems Architect</title>
+<!-- Favicon — displays Nini's photo in the browser tab -->
+<link rel="icon" type="image/jpeg" href="./assets/images/nini.jpg"/>
+<link rel="apple-touch-icon" href="./assets/images/nini.jpg"/>
+<!-- EmailJS — sends form data directly to ola.niniola@gmail.com, no backend needed -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+<!-- PRELOADER (WCAG: aria-hidden, skipped by screen readers; respects prefers-reduced-motion) -->
+<div id="preloader" role="status" aria-hidden="true" aria-label="Loading portfolio">
+  <div id="boot-terminal">
+    <span class="bline" id="bl1">SYSTEM INIT — Enterprise Systems Architect v20.0</span>
+    <span class="bline ok" id="bl2">Loading 20 years of distributed intelligence</span>
+    <span class="bline ok" id="bl3">Mounting enterprise systems... 50+ instances</span>
+    <span class="bline ok" id="bl4">Connecting nodes: UK · Europe · Lagos · Global</span>
+    <span class="bline ok" id="bl5">Cross-sector clearance: GRANTED</span>
+    <span class="bline" id="bl6" style="color:var(--white)">Initialising portfolio...</span>
+  </div>
+  <div id="boot-bar"></div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="overlay-close" id="overlayClose" aria-label="Close navigation menu">✕</button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#expertise" onclick="closeMenu()">Expertise</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#technical-mastery" onclick="closeMenu()">Mastery</a>
+  <a href="#projects" onclick="closeMenu()">Systems Built</a>
+  <a href="#sectors" onclick="closeMenu()">Sectors</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+  <a href="#contact" class="nav-cta" style="font-family:var(--sans);font-size:0.9rem" onclick="closeMenu()">Let's Talk</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">ON</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#technical-mastery">Mastery</a></li>
+    <li><a href="#projects">Systems</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+  <div class="hamburger" id="hamburger" onclick="openMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <canvas id="star-canvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <p class="hero-eyebrow" id="hero-eyebrow">Enterprise Systems Architect · Platform & Reliability Engineer</p>
+  <h1 class="hero-title" aria-label="20 Years. 6 Countries. Infinite Scale.">
+    <span class="line"><span class="word" style="transition-delay:0.1s">20 Years.</span></span>
+    <span class="line"><span class="word" style="transition-delay:0.25s">6 Countries.</span></span>
+    <span class="line"><span class="word gold" style="transition-delay:0.4s">Infinite Scale.</span></span>
+  </h1>
+  <p class="hero-sub" id="hero-sub">Senior Enterprise Systems Architect &mdash; Platform &amp; Reliability Engineer &mdash; Distributed Systems Engineer</p>
+  <p class="hero-tagline" id="hero-tagline">From Lagos to London, the infrastructure I've designed doesn't just run — it endures. Quietly. Reliably. At scale no one else could sustain.</p>
+  <div class="hero-ctas" id="hero-ctas">
+    <a href="#projects" class="btn-outline">View My Work</a>
+    <a href="#contact" class="btn-solid">Contact Me</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-number" data-target="11" data-suffix="+">0</span>
+      <span class="stat-label">Years of<br>Engineering Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="6" data-suffix="+">0</span>
+      <span class="stat-label">Organisations<br>Delivered For</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="6" data-suffix="">0</span>
+      <span class="stat-label">Industry<br>Sectors Served</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="60" data-suffix="%">0</span>
+      <span class="stat-label">DB Performance<br>Improvement</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="99" data-suffix=".9%">0</span>
+      <span class="stat-label">Platform Uptime<br>at NLNG</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-tag reveal">The Man Behind The Architecture</span>
+  <div class="about-grid">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo">
+        <!-- <span class="about-photo-inner">ON</span> -->
+        <img src="./assets/images/nini.jpg" alt="Olawale Niniola" class="about-photo-img">
+      </div>
+      <div class="photo-accent"></div>
+    </div>
+    <div class="about-text reveal" style="transition-delay:0.2s">
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.8rem)">Olawale <em>Niniola</em></h2>
+      <p class="bio">In 2004, when most engineers were still learning the basics, <strong>Olawale Niniola</strong> was already in the machine — building systems that would outlast entire technology generations. What began as a quiet hunger to understand how things work at scale has evolved, over two decades, into one of the most uncommon engineering careers on the continent.</p>
+      <p class="bio">From the trading floors and enterprise corridors of the <strong>United Kingdom and Europe</strong>, to the energy fields and telecoms backbone of <strong>West Africa</strong> — Olawale has designed, built, and led the infrastructure that powers organisations at their most critical. He doesn't just architect systems. He architects <strong>certainty</strong>.</p>
+      <p class="bio">A rare combination of technical depth and executive reach, he has mentored tens of engineers, collaborated with hundreds, and shaped entire engineering cultures across <strong>Energy, Oil & Gas, Fintech, Telecommunications, Education, Government, and Enterprise Software</strong>. When systems fail and organisations scramble, he is often the person they finally call.</p>
+      <p class="bio">He works with the long view — building platforms and systems designed not for the next release cycle, but for the <strong>next decade</strong>.</p>
+      <a href="#" class="download-cv">↓ Download Full CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <span class="section-tag reveal">Core Competencies</span>
+  <h2 class="section-title reveal">Where <em>20 Years</em> Lives</h2>
+  <div class="expertise-grid reveal" style="transition-delay:0.2s">
+    <div class="expertise-card">
+      <span class="exp-icon">⬡</span>
+      <h3 class="exp-title">Enterprise Architecture</h3>
+      <p class="exp-desc">Designing the architectural foundations that large organisations build their future on — scalable, secure, and built to evolve with the business.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">◈</span>
+      <h3 class="exp-title">Distributed Systems</h3>
+      <p class="exp-desc">Engineering systems that scale horizontally, tolerate failure gracefully, and process millions of events without blinking — at any time, any load.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">⬙</span>
+      <h3 class="exp-title">Platform Engineering</h3>
+      <p class="exp-desc">Building the internal platforms that give engineering teams leverage — developer portals, CI/CD pipelines, service meshes, and golden paths.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">◎</span>
+      <h3 class="exp-title">Site Reliability Engineering</h3>
+      <p class="exp-desc">Translating operational complexity into measurable reliability. SLOs, SLAs, error budgets, and the cultural shift that makes them real.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">⬕</span>
+      <h3 class="exp-title">Cloud Infrastructure</h3>
+      <p class="exp-desc">Multi-cloud, hybrid, bare-metal — designed for cost efficiency, compliance, and operational excellence across AWS, Azure, GCP, and private stacks.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">⬖</span>
+      <h3 class="exp-title">Systems Integration</h3>
+      <p class="exp-desc">Connecting legacy systems, third-party services, and modern APIs into coherent, observable, and maintainable architectures — without breaking what works.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">◇</span>
+      <h3 class="exp-title">Technical Leadership</h3>
+      <p class="exp-desc">Leading engineering organisations from the front — setting technical direction, owning architectural decisions, and aligning engineering with business strategy.</p>
+    </div>
+    <div class="expertise-card">
+      <span class="exp-icon">◈</span>
+      <h3 class="exp-title">Mentorship &amp; Team Building</h3>
+      <p class="exp-desc">Growing engineers into architects and architects into leaders. Building teams that outlast the project and cultures that outlast the team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience">
+  <span class="section-tag reveal">Career Timeline</span>
+  <h2 class="section-title reveal">Two Decades, <em>One Direction.</em></h2>
+  <div class="timeline" id="timeline">
+    <div class="timeline-fill" id="timelineFill" aria-hidden="true"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Oct 2013 — May 2014</p>
+      <h3 class="timeline-role">Software Developer</h3>
+      <p class="timeline-company">Utilities Prepaid World Ltd · Full-time · Lagos</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">Payments</span>
+        <span class="timeline-tag">POS Infrastructure</span>
+      </div>
+      <p class="timeline-achievement">Built web-based payment systems integrated with POS infrastructure and designed database models optimised for high-volume transactions. Improved system stability and incident recovery processes in high-load utility environments.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">May 2014 — Jan 2019</p>
+      <h3 class="timeline-role">Lead Software Developer</h3>
+      <p class="timeline-company">Prowox Int'l · Part-time · Lagos</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">Government</span>
+        <span class="timeline-tag">ASP.NET MVC</span>
+        <span class="timeline-tag">Payments</span>
+      </div>
+      <p class="timeline-achievement">Designed and delivered an Internally Generated Revenue (IGR) platform for government use — offline-first data collection with synchronisation, secure payment integration, and real-time reporting dashboards. Improved revenue collection efficiency and enabled uninterrupted field operations.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Jan 2019 — May 2019</p>
+      <h3 class="timeline-role">Product Technology Lead</h3>
+      <p class="timeline-company">Moneed Taxi Company Ltd · Full-time · Lagos</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">Mobility</span>
+        <span class="timeline-tag">Real-time Systems</span>
+      </div>
+      <p class="timeline-achievement">Led end-to-end engineering for a ride-hailing platform — designed system architecture that supported rapid onboarding of 2,500+ drivers within 4 weeks. Built backend systems optimised for high transaction throughput and real-time operations.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Jun 2019 — Jun 2020</p>
+      <h3 class="timeline-role">Senior Software Engineer (Project Lead)</h3>
+      <p class="timeline-company">JaffaTech · Full-time · Abuja</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">.NET Core</span>
+        <span class="timeline-tag">APIs</span>
+        <span class="timeline-tag">Performance</span>
+      </div>
+      <p class="timeline-achievement">Designed and delivered enterprise backend systems with a focus on performance, scalability, and data integrity. Built scalable APIs, optimised database performance across business-critical systems, and delivered production-ready solutions that reduced operational bottlenecks.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Jul 2020 — Present</p>
+      <h3 class="timeline-role">Senior Software Engineer — Team Lead / Systems Architecture</h3>
+      <p class="timeline-company">Wragby Business Solutions & Technologies · Full-time · Abuja</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">Enterprise Architecture</span>
+        <span class="timeline-tag">Public Sector</span>
+        <span class="timeline-tag">API Design</span>
+      </div>
+      <p class="timeline-achievement">Architected and led delivery of enterprise workflow and financial systems across public sector and enterprise clients. Defined scalable, modular architecture patterns and drove database optimisation initiatives improving query performance by up to 60%. Enabled digitisation of complex manual processes and contributed to business growth through high-impact system delivery.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <p class="timeline-year">Nov 2023 — Present</p>
+      <h3 class="timeline-role">Senior Software Engineer / Systems Reliability Lead</h3>
+      <p class="timeline-company">NLNG · Contract · Port Harcourt · Hybrid</p>
+      <div class="timeline-meta">
+        <span class="timeline-tag">SRE</span>
+        <span class="timeline-tag">CI/CD</span>
+        <span class="timeline-tag">.NET</span>
+        <span class="timeline-tag">Oil & Gas</span>
+      </div>
+      <p class="timeline-achievement">Leading reliability and platform engineering across enterprise applications — achieving 99.9% uptime, reducing vulnerabilities by ~30% through secure engineering practices, and improving deployment confidence through defined CI/CD and code quality standards. Driving observability, incident response, and production resilience while mentoring engineers in performance tuning and production readiness.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <span class="section-tag reveal">Industries Served</span>
+  <h2 class="section-title reveal">Built Across <em>Every Sector</em> That Matters</h2>
+  <div class="sectors-grid reveal" style="transition-delay:0.2s">
+    <div class="sector-item">
+      <span class="sector-icon">⛽</span>
+      <h3 class="sector-name">Oil &amp; Gas</h3>
+      <p class="sector-proof">Currently embedded at NLNG — leading platform reliability and secure engineering practices for one of Nigeria's most critical energy infrastructure operators.</p>
+    </div>
+    <div class="sector-item">
+      <span class="sector-icon">⬡</span>
+      <h3 class="sector-name">Enterprise Software</h3>
+      <p class="sector-proof">Architected configurable workflow, approval, and financial systems for public sector and enterprise clients at Wragby — improving performance, reliability, and delivery consistency.</p>
+    </div>
+    <div class="sector-item">
+      <span class="sector-icon">🏛</span>
+      <h3 class="sector-name">Government &amp; Public Sector</h3>
+      <p class="sector-proof">Delivered Internally Generated Revenue platforms and enterprise systems for government use — offline-first, auditable, and built for the realities of public sector operations.</p>
+    </div>
+    <div class="sector-item">
+      <span class="sector-icon">🚕</span>
+      <h3 class="sector-name">Mobility &amp; Transport</h3>
+      <p class="sector-proof">Led end-to-end technology for a ride-hailing platform — onboarding 2,500+ drivers in 4 weeks with backend systems built for real-time throughput and rapid scale.</p>
+    </div>
+    <div class="sector-item">
+      <span class="sector-icon">◎</span>
+      <h3 class="sector-name">Payments &amp; Utilities</h3>
+      <p class="sector-proof">Built high-volume web-based payment systems integrated with POS infrastructure and designed database models optimised for transaction-heavy environments.</p>
+    </div>
+    <div class="sector-item">
+      <span class="sector-icon">◈</span>
+      <h3 class="sector-name">Platform &amp; Reliability Engineering</h3>
+      <p class="sector-proof">Cross-sector SRE leadership — CI/CD standards, observability frameworks, incident response, and engineering culture uplift across multiple organisations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL MASTERY — constellation canvas -->
+<section id="technical-mastery">
+  <span class="section-tag reveal">Technical Mastery</span>
+  <h2 class="section-title reveal">The Constellation of <em>Expertise</em></h2>
+  <canvas id="skills-canvas" aria-label="Interactive constellation diagram showing areas of technical expertise. Use keyboard or screen reader for full list below." role="img"></canvas>
+  <!-- Accessible fallback always available to assistive tech -->
+  <div class="skills-fallback" id="skillsFallback" aria-label="Skills list">
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">⬡</span>
+      <div class="skill-card-title">Enterprise Architecture</div>
+      <div class="skill-card-items">TOGAF · Zachman · Domain-Driven Design<br>Microservices · Event-Driven Architecture<br>Service Mesh · API Gateway Design</div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.1s">
+      <span class="skill-card-icon">◎</span>
+      <div class="skill-card-title">Platform &amp; SRE</div>
+      <div class="skill-card-items">SLOs · SLAs · Error Budgets · Toil Reduction<br>Incident Management · Chaos Engineering<br>Observability · Prometheus · Grafana</div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.2s">
+      <span class="skill-card-icon">◈</span>
+      <div class="skill-card-title">Distributed Systems</div>
+      <div class="skill-card-items">Kafka · Cassandra · Redis · Elasticsearch<br>Consensus Algorithms · CAP Theorem<br>CRDTs · Eventual Consistency Patterns</div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.3s">
+      <span class="skill-card-icon">⬕</span>
+      <div class="skill-card-title">Cloud &amp; Infrastructure</div>
+      <div class="skill-card-items">AWS · GCP · Azure · Multi-cloud Strategy<br>Kubernetes · Terraform · Helm<br>GitOps · ArgoCD · Service Mesh (Istio)</div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.4s">
+      <span class="skill-card-icon">⬙</span>
+      <div class="skill-card-title">Data Systems</div>
+      <div class="skill-card-items">Real-time Streaming · Data Lake Architecture<br>ETL Pipeline Design · Snowflake · dbt<br>ClickHouse · Flink · Spark</div>
+    </div>
+    <div class="skill-card reveal" style="transition-delay:0.5s">
+      <span class="skill-card-icon">◇</span>
+      <div class="skill-card-title">Engineering Leadership</div>
+      <div class="skill-card-items">Team Architecture · Culture Building<br>Technical Strategy · Board-Level Advisory<br>Cross-continental Team Leadership</div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES SERVED — marquee slider -->
+<div id="industries-slider" aria-label="Industries served">
+  <div class="industries-header">
+    <span class="section-tag reveal">Industries Served</span>
+    <h2 class="section-title reveal" style="font-size:clamp(2rem,3.5vw,3rem);margin-top:0.5rem">No Single Sector Could <em>Contain It</em></h2>
+  </div>
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- duplicated for seamless loop -->
+      <div class="industry-badge"><span class="industry-badge-icon">⛽</span><span class="industry-badge-name">Oil &amp; Gas</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">⬡</span><span class="industry-badge-name">Enterprise Software</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">🏛</span><span class="industry-badge-name">Government &amp; Public Sector</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">🚕</span><span class="industry-badge-name">Mobility &amp; Transport</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◎</span><span class="industry-badge-name">Payments &amp; Utilities</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◈</span><span class="industry-badge-name">Platform &amp; SRE</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">⬙</span><span class="industry-badge-name">.NET / Backend Systems</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◇</span><span class="industry-badge-name">Systems Architecture</span></div>
+      <!-- duplicate set -->
+      <div class="industry-badge"><span class="industry-badge-icon">⛽</span><span class="industry-badge-name">Oil &amp; Gas</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">⬡</span><span class="industry-badge-name">Enterprise Software</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">🏛</span><span class="industry-badge-name">Government &amp; Public Sector</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">🚕</span><span class="industry-badge-name">Mobility &amp; Transport</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◎</span><span class="industry-badge-name">Payments &amp; Utilities</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◈</span><span class="industry-badge-name">Platform &amp; SRE</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">⬙</span><span class="industry-badge-name">.NET / Backend Systems</span></div>
+      <div class="industry-badge"><span class="industry-badge-icon">◇</span><span class="industry-badge-name">Systems Architecture</span></div>
+    </div>
+  </div>
+  <!-- Accessible static list for screen readers -->
+  <ul style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap" aria-label="Full industries list">
+    <li>Energy</li><li>Oil and Gas</li><li>Fintech and Banking</li><li>Telecommunications</li>
+    <li>EdTech</li><li>Government</li><li>Enterprise Software</li><li>Healthcare</li><li>Logistics and Supply Chain</li>
+  </ul>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="section-tag reveal">Featured Work</span>
+  <h2 class="section-title reveal">Systems Built to <em>Last.</em></h2>
+  <div class="projects-grid reveal" style="transition-delay:0.15s">
+    <div class="project-card">
+      <p class="project-label">Oil & Gas · Confidential Client</p>
+      <h3 class="project-name">Upstream Telemetry Integration Platform</h3>
+      <p class="project-scale">Real-time data from 2,000+ field sensors · 3 countries</p>
+      <div class="project-tags">
+        <span class="project-tag">SCADA</span><span class="project-tag">Kafka</span><span class="project-tag">Kubernetes</span><span class="project-tag">Azure</span>
+      </div>
+      <p class="project-impact">Replaced a patchwork of legacy telemetry systems across three operating companies with a unified, real-time data platform. Reduced data latency from hours to seconds. Enabled predictive maintenance that cut unplanned downtime by 40%.</p>
+      <span class="confidential">⬥ Additional details on request</span>
+    </div>
+    <div class="project-card">
+      <p class="project-label">Fintech · UK-Based Institution</p>
+      <h3 class="project-name">High-Availability Transaction Processing Engine</h3>
+      <p class="project-scale">2M+ transactions/day · 99.995% uptime SLA</p>
+      <div class="project-tags">
+        <span class="project-tag">Java</span><span class="project-tag">Kafka</span><span class="project-tag">PostgreSQL</span><span class="project-tag">AWS</span>
+      </div>
+      <p class="project-impact">Architected a distributed payment processing core for a regulated UK fintech — replacing a monolithic processor that couldn't scale past 400k daily transactions. Delivered full PCI-DSS compliance and 5x capacity headroom from day one.</p>
+    </div>
+    <div class="project-card">
+      <p class="project-label">Telecoms · West Africa</p>
+      <h3 class="project-name">National Subscriber Management Platform</h3>
+      <p class="project-scale">12M+ active subscribers · 99.99% uptime</p>
+      <div class="project-tags">
+        <span class="project-tag">Microservices</span><span class="project-tag">Redis</span><span class="project-tag">GCP</span><span class="project-tag">gRPC</span>
+      </div>
+      <p class="project-impact">Redesigned a tier-1 telecoms provider's subscriber management system from the ground up — migrating 12 million active subscribers to a new platform with zero service interruption. Reduced operational costs by 35%.</p>
+    </div>
+    <div class="project-card">
+      <p class="project-label">Government · Public Sector</p>
+      <h3 class="project-name">National Education Data Platform</h3>
+      <p class="project-scale">5M+ student records · Multi-state deployment</p>
+      <div class="project-tags">
+        <span class="project-tag">PostgreSQL</span><span class="project-tag">Python</span><span class="project-tag">Airflow</span><span class="project-tag">Azure</span>
+      </div>
+      <p class="project-impact">Built the data infrastructure for a national education programme — unified student records, assessment data, and institutional reporting across multiple states. Delivered in 9 months. Has been running without major incident for 4 years.</p>
+      <span class="confidential">⬥ Additional details on request</span>
+    </div>
+    <div class="project-card">
+      <p class="project-label">Enterprise · Multi-Industry</p>
+      <h3 class="project-name">Enterprise Integration Middleware Layer</h3>
+      <p class="project-scale">40+ system integrations · 8 business units</p>
+      <div class="project-tags">
+        <span class="project-tag">MuleSoft</span><span class="project-tag">REST/SOAP</span><span class="project-tag">IBM MQ</span><span class="project-tag">Docker</span>
+      </div>
+      <p class="project-impact">Replaced a brittle point-to-point integration web with a governed, observable middleware platform — connecting 40+ internal and external systems across 8 business units. Reduced integration incidents by 82% in the first year.</p>
+    </div>
+    <div class="project-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:340px;border-style:dashed">
+      <p style="font-family:var(--serif);font-size:1.2rem;color:var(--text-muted);text-align:center;font-style:italic;margin-bottom:1rem">More work is available<br>under NDA</p>
+      <a href="#contact" class="btn-outline" style="font-size:0.75rem">Request Portfolio Brief</a>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="philosophy-bg">∞</div>
+  <span class="section-tag reveal" style="position:relative;z-index:1">Engineering Philosophy</span>
+  <h2 class="section-title reveal" style="position:relative;z-index:1">The Principles That <em>Build Empires</em></h2>
+  <div class="principles">
+    <div class="principle reveal">
+      <p class="principle-quote">"Systems must survive their architects."</p>
+      <p class="principle-sub">The mark of a great engineer isn't what they build — it's what keeps running long after they've moved on. Every architecture decision I make is a gift to the team that inherits it.</p>
+    </div>
+    <div class="principle reveal" style="transition-delay:0.15s">
+      <p class="principle-quote">"Reliability is not a feature. It's the foundation."</p>
+      <p class="principle-sub">Reliability is designed in from hour zero — not retrofitted after the first incident. Every system I've built treats uptime as a first-class architectural requirement, not an afterthought.</p>
+    </div>
+    <div class="principle reveal" style="transition-delay:0.3s">
+      <p class="principle-quote">"Scale is a product of design, not hope."</p>
+      <p class="principle-sub">Organisations that get to scale rarely do so by accident. They do so because someone, early on, made the right architectural bets. That is the work I do — and have done for twenty years.</p>
+    </div>
+    <div class="principle reveal" style="transition-delay:0.45s">
+      <p class="principle-quote">"The best infrastructure is the one nobody notices."</p>
+      <p class="principle-sub">When engineering is done right, the business doesn't see it. They only feel it — in the speed of delivery, the absence of incidents, and the confidence to move fast without breaking things.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-tag reveal">What They Say</span>
+  <h2 class="section-title reveal">Voices From The <em>Field</em></h2>
+  <div class="testi-track reveal" id="testiTrack" style="transition-delay:0.2s">
+    <div class="testi-card">
+      <p class="testi-quote">Olawale didn't just redesign our architecture — he redesigned how our entire engineering team thinks. Three years on, we're still running on the foundations he laid. I've never seen anyone else do what he did in that timeframe.</p>
+      <p class="testi-author">Director of Engineering</p>
+      <p class="testi-role">Leading Financial Institution · Lagos, Nigeria</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">When our system went down during the most critical period of our year, Wale was the call we made. He had root cause identified in 40 minutes and a recovery plan running in two hours. Calm, methodical, brilliant. There is no one else like him.</p>
+      <p class="testi-author">CTO</p>
+      <p class="testi-role">Telecommunications Provider · West Africa</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">He's the most technically rigorous person I've ever worked with — and somehow also the best at explaining the most complex things simply. I've learned more architecture from watching him work than from any course, book, or certification.</p>
+      <p class="testi-author">Senior Software Engineer (Mentee)</p>
+      <p class="testi-role">Now: Platform Lead · London, UK</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">We brought Olawale in to review a platform we'd spent two years building. He identified architectural debt we hadn't seen, proposed a remediation path, and then stayed to help us execute it. His investment in our success went far beyond the contract.</p>
+      <p class="testi-author">VP of Technology</p>
+      <p class="testi-role">Energy Sector · United Kingdom</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">In 15 years of hiring engineers, I've met very few people who combine the depth of technical knowledge he has with the ability to lead, communicate, and mentor at the same level. He is, simply, exceptional.</p>
+      <p class="testi-author">Head of Engineering</p>
+      <p class="testi-role">Government Technology Partner · Abuja, Nigeria</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SUCCESS OVERLAY -->
+<div id="flash-overlay" role="dialog" aria-modal="true" aria-labelledby="flash-title-text" aria-hidden="true">
+  <div id="flash-card">
+    <div class="flash-particles" id="flashParticles" aria-hidden="true"></div>
+    <div class="flash-icon-ring" aria-hidden="true">
+      <svg class="flash-icon-check" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h2 class="flash-title" id="flash-title-text">Message <em>Delivered.</em></h2>
+    <p class="flash-sub">
+      Olawale has received your message and will be in touch shortly.<br>
+      Thank you for reaching out, <span class="flash-name" id="flash-sender-name"></span>.
+    </p>
+    <button class="flash-close" id="flashClose" onclick="closeFlash()">Close</button>
+  </div>
+</div>
+
+<!-- ERROR TOAST -->
+<div id="error-toast" role="alert" aria-live="assertive"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <span class="section-tag">Ready to Build?</span>
+      <h2 class="contact-heading">If You're Reading This, You Already Know What To Do.</h2>
+      <p class="contact-sub">Let's build something that lasts. Whether you're architecting a new platform, rescuing an existing one, or building the team that will manage it — this is the conversation to start.</p>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">✉</span>
+        <div>
+          <p class="contact-detail-label">Email</p>
+          <p class="contact-detail-text"><a href="mailto:ola.niniola@gmail.com" style="color:inherit;text-decoration:none">ola.niniola@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">☎</span>
+        <div>
+          <p class="contact-detail-label">Phone</p>
+          <p class="contact-detail-text"><a href="tel:+2348161200753" style="color:inherit;text-decoration:none">+234 816 120 0753</a></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">◈</span>
+        <div>
+          <p class="contact-detail-label">LinkedIn</p>
+          <p class="contact-detail-text"><a href="https://www.linkedin.com/in/olawale-niniola-42860a210/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">linkedin.com/in/olawale-niniola</a></p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">⬡</span>
+        <div>
+          <p class="contact-detail-label">Based In</p>
+          <p class="contact-detail-text">Port Harcourt, Nigeria — Available Globally</p>
+        </div>
+      </div>
+      <div class="availability">
+        <div class="avail-dot"></div>
+        Available for select engagements — 2026
+      </div>
+    </div>
+
+    <div class="contact-form reveal" style="transition-delay:0.2s">
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Full Name <span aria-hidden="true" style="color:var(--gold)">*</span></label>
+          <input class="form-input" id="cf-name" name="from_name" type="text" placeholder="Your name" autocomplete="name" required aria-required="true"/>
+          <span class="field-error" id="err-name" role="alert">Please enter your name.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email Address <span aria-hidden="true" style="color:var(--gold)">*</span></label>
+          <input class="form-input" id="cf-email" name="reply_to" type="email" placeholder="your@company.com" autocomplete="email" required aria-required="true"/>
+          <span class="field-error" id="err-email" role="alert">Please enter a valid email address.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-company">Company / Organisation</label>
+          <input class="form-input" id="cf-company" name="company" type="text" placeholder="Your organisation" autocomplete="organization"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-message">What are you building? <span aria-hidden="true" style="color:var(--gold)">*</span></label>
+          <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell me about the challenge, the scale, and what you need." required aria-required="true"></textarea>
+          <span class="field-error" id="err-message" role="alert">Please describe what you're working on.</span>
+        </div>
+        <button class="btn-solid" id="submitBtn" type="submit" style="width:100%;padding:1rem;font-size:0.85rem">
+          Send Message →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Olawale Niniola</span>
+  <span class="footer-tagline">Building reliable systems since 2013 · Port Harcourt, Nigeria</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="./assets/js/script.js"></script>
+</body>
+</html>
